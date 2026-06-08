@@ -178,7 +178,7 @@ X_train_resampled, y_train_resampled = smote.fit_resample(
 ##  Step 4 — Model Training
 
 ### Key Findings
--**4 models** trained with default parameters
+- **4 models** trained with default parameters
 -  Tree based models chosen — robust to outliers found in EDA
 -**F1 Score and Recall** used — accuracy misleading with imbalanced data
 -  Missing real dropout is more costly than false alarm → **Recall prioritized**
