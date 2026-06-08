@@ -69,10 +69,10 @@ Deployment
 
 ### Key Findings
 -  Dataset has **4424 students** and **36 features**
--**No missing values** found in dataset
--  Target converted to binary — Dropout = 1, Others = 0
--**Class imbalance** found — 68% Not Dropout, 32% Dropout
--**Outliers found** in Age, Grades and GDP — capped using IQR method
+- **No missing values** found in dataset
+-   Target converted to binary — Dropout = 1, Others = 0
+- **Class imbalance** found — 68% Not Dropout, 32% Dropout
+- **Outliers found** in Age, Grades and GDP — capped using IQR method
 
 ```python
 # Convert Target to Binary
@@ -101,9 +101,9 @@ def cap_outliers(df, columns):
 ## Step 2 — Feature Engineering
 
 ### Key Findings
--**36 raw features** expanded to **44 features**
--**8 new features** created directly from EDA findings
--  Combined weak signals into stronger combined features
+- **36 raw features** expanded to **44 features**
+- **8 new features** created directly from EDA findings
+- Combined weak signals into stronger combined features
 
 ### Features Created
 
@@ -142,11 +142,11 @@ df['is_supported']      = ((df['Scholarship holder'] == 1) &
 ## Step 3 — Scaling & SMOTE
 
 ### Key Findings
--**StandardScaler** chosen over MinMaxScaler — heavy outliers found in EDA
--  Scaling applied **only on continuous features**
--**Train Test Split BEFORE SMOTE** — prevents data leakage
--**SMOTE applied only on training data** — test data stays real and unseen
--  Class balanced from **68-32 to 50-50**
+- **StandardScaler** chosen over MinMaxScaler — heavy outliers found in EDA
+-   Scaling applied **only on continuous features**
+- **Train Test Split BEFORE SMOTE** — prevents data leakage
+- **SMOTE applied only on training data** — test data stays real and unseen
+-   Class balanced from **68-32 to 50-50**
 
 ```
 Before SMOTE:          After SMOTE:
@@ -179,8 +179,8 @@ X_train_resampled, y_train_resampled = smote.fit_resample(
 
 ### Key Findings
 - **4 models** trained with default parameters
--  Tree based models chosen — robust to outliers found in EDA
--**F1 Score and Recall** used — accuracy misleading with imbalanced data
+-   Tree based models chosen — robust to outliers found in EDA
+- **F1 Score and Recall** used — accuracy misleading with imbalanced data
 -  Missing real dropout is more costly than false alarm → **Recall prioritized**
 
 ### Model Comparison
@@ -211,11 +211,11 @@ for name, model in models.items():
 ## Step 5 — Best Model Selection
 
 ### Key Findings
--**Top 2 models** selected for tuning — Random Forest and XGBoost
+- **Top 2 models** selected for tuning — Random Forest and XGBoost
 -  Weak models not tuned — waste of time and resources
--**RandomizedSearchCV** used — faster than GridSearchCV
--**5 Fold Cross Validation** — more reliable evaluation
--**Random Forest** final winner after tuning
+- **RandomizedSearchCV** used — faster than GridSearchCV
+- **5 Fold Cross Validation** — more reliable evaluation
+- **Random Forest** final winner after tuning
 
 ### Before vs After Tuning
 
